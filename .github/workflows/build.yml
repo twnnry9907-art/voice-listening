@@ -4,11 +4,11 @@ permissions:
   contents: read
 jobs:
   build:
-    # Two Mac versions, so one busy runner pool does not block the build.
+    # Intel and Apple-chip Macs, so one busy runner pool does not block the build.
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26]
+        os: [macos-15-intel, macos-15, macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
