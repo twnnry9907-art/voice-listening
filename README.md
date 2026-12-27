@@ -8,7 +8,7 @@ change the bundle identifier to something unique, and run on an iPhone.
 
 ## Build without a Mac
 1. Push this folder to a GitHub repository. The "Build iOS app" action runs automatically.
-2. Download the `LiveListen-unsigned` artifact and unzip it to get the `.ipa`.
+2. Download either `LiveListen-unsigned` artifact and unzip it to get the `.ipa`.
 3. Sign and install it from Windows with a sideloading tool such as Sideloadly.
    With a free Apple ID the app must be reinstalled every 7 days.
 

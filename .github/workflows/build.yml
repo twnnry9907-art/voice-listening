@@ -4,7 +4,13 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    # Two Mac versions, so one busy runner pool does not block the build.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Build without signing
@@ -19,5 +25,5 @@ jobs:
           zip -qr LiveListen-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: LiveListen-unsigned
+          name: LiveListen-unsigned-${{ matrix.os }}
           path: LiveListen-unsigned.ipa
